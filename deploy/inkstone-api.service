@@ -1,0 +1,38 @@
+# /etc/systemd/system/inkstone-api.service
+# 装法：cp deploy/inkstone-api.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now inkstone-api
+[Unit]
+Description=Inkstone/Starmix shared API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=inkstone
+Group=inkstone
+WorkingDirectory=/opt/inkstone-api/current
+EnvironmentFile=/etc/inkstone/api.env
+Environment=NODE_OPTIONS=--max-old-space-size=512
+ExecStart=/opt/node/bin/node server.js
+Restart=always
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=10
+StandardOutput=journal
+StandardError=journal
+
+# 加固：进程只能写 /srv/inkstone（数据库、安装包、备份都在那里）
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/srv/inkstone
+MemoryMax=768M
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

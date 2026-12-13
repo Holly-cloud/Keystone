@@ -1,0 +1,3 @@
+# 部署脚本与 unit/nginx 配置会被上传到 Linux，必须保持 LF
+deploy/* text eol=lf
+*.sh text eol=lf

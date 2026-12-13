@@ -1,0 +1,7 @@
+# /etc/cron.d/inkstone   (root:root 0644)
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+# 03:10 热备
+10 3 * * * inkstone /srv/inkstone/scripts/backup.sh >> /srv/inkstone/backup/backup.log 2>&1
+# 03:30 清理（生成记录 / 令牌 / 凭证 / 审计，统一 30 天口径）
+30 3 * * * inkstone /srv/inkstone/scripts/prune.sh  >> /srv/inkstone/backup/prune.log 2>&1

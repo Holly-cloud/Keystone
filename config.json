@@ -1,0 +1,53 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8080,
+  "publicBaseUrl": "http://127.0.0.1:8080",
+  "dataDir": "data",
+  "dbPath": "data/app.db",
+  "masterKeyFile": "data/master.key",
+  "packagesRoot": "releases",
+  "logLevel": "info",
+  "accessTtlSec": 7200,
+  "refreshTtlSec": 2592000,
+  "deviceTtlSec": 15552000,
+  "credentialTtlSec": 2592000,
+  "credentialReuseSec": 86400,
+  "generationRetentionSec": 2592000,
+  "adminTokenSha256": "",
+  "vendors": {
+    "cfgateway": {
+      "baseUrl": "https://cf.api.fan"
+    }
+  },
+  "services": [
+    "cfgateway",
+    "minimax",
+    "kling",
+    "openai",
+    "gemini",
+    "deepseek"
+  ],
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "service": "cfgateway",
+      "displayName": "GPT",
+      "vendorModel": "gpt-6.2-sol",
+      "enabled": true
+    },
+    {
+      "id": "gemini-4-neon",
+      "service": "cfgateway",
+      "displayName": "Gemini",
+      "vendorModel": "gemini-4-neon",
+      "enabled": true
+    },
+    {
+      "id": "deepseek-flash",
+      "service": "cfgateway",
+      "displayName": "DeepSeek",
+      "vendorModel": "deepseek-flash",
+      "enabled": true
+    }
+  ]
+}
